@@ -1,21 +1,26 @@
-# djay Pro 6 on the SC LIVE 4 screen
-
-<img width="816" height="504" alt="image" src="https://github.com/user-attachments/assets/bac4f4ba-8b9f-4049-99ac-78a6b843d539" />
-
+# Denon DJ Display Integration for djay Pro 6
 
 **Author:** jenztag
 
-This program shows your djay decks live on the touchscreen of the Denon DJ SC LIVE 4: waveforms, beatgrid, cue points, sections, BPM, key and remaining time.
+This program shows your djay decks live on the touchscreen of your Denon DJ device: waveforms, beatgrid, cue points, sections, BPM, key and remaining time.
 
 It is a private hobby project. It does not come from Denon DJ, inMusic or Algoriddim, and they do not support it. Use it at your own risk. Try it at home before you play out with it.
 
 ## What you need
 
-- a Denon DJ **SC LIVE 4** (LIVE 2 should also work). Without the device, the screen opens in your browser.
+- a **Denon DJ device** with a touchscreen and Computer Mode, see Supported devices. Without the device, the screen opens in your browser.
 - a **Mac**; developed and used on a model with an Apple chip
 - **djay Pro 6**, the first version with OSC
-- a USB cable from the USB-B port of the SC LIVE 4 to the Mac
+- a USB cable from the computer port of the device to the Mac
 - an internet connection for the first start
+
+## Supported devices
+
+**Tested:** SC LIVE 4.
+
+**Untested:** The program also tries every other Denon DJ device that offers its screen over USB in Computer Mode. It has not been tried on any of them yet. It assumes a resolution of 1280 x 800. If two devices are connected, it uses the first one whose screen is free.
+
+If it works on your device, or if it does not, please report the model and the lines the program prints at the start.
 
 ## One-time setup
 
@@ -25,11 +30,13 @@ It is a private hobby project. It does not come from Denon DJ, inMusic or Algori
 2. Turn on **Enable OSC**.
 3. Enter the address `127.0.0.1` and the port `10000`.
 
-### 2. Switch the SC LIVE 4 to Computer Mode
+### 2. Switch the device to Computer Mode
 
 1. Connect the device to the Mac by USB.
 2. Swipe down from the top of the touchscreen and tap **SOURCE**.
 3. Tap the computer icon and confirm with **YES**.
+
+These steps are for the SC LIVE 4. They can differ on other models.
 
 ### 3. Start the program for the first time
 
@@ -49,9 +56,9 @@ You can also double-click `Start.command`. If macOS blocks the file, allow it un
 4. Tap a scrolling waveform to change the zoom (4, 8, 16 or 32 seconds).
 5. Quit the program in the Terminal with **Ctrl + C**.
 
-## Without an SC LIVE 4: screen in the browser
+## Without a device: screen in the browser
 
-If no SC LIVE 4 in Computer Mode is connected, the program opens the screen in your browser. It shows the same picture as the device.
+If no Denon DJ screen in Computer Mode is found, the program opens the screen in your browser. It shows the same picture as the device.
 
 - **Clicking** replaces tapping the touchscreen.
 - Press **F** to turn full screen on or off.
@@ -85,14 +92,16 @@ The page can only be reached from your own Mac.
 | Problem | Solution |
 |---|---|
 | Screen opens in the browser instead of on the device | turn on Computer Mode, check the USB cable, restart the program |
-| "The screen is in use" | quit VirtualDJ, Serato and Engine DJ |
+| "The screen of ... is in use" | quit VirtualDJ, Serato and Engine DJ |
 | "UDP port 10000 is in use" | another OSC program is running; quit it |
 | "No OSC signal from djay" | turn on OSC in djay, check address and port |
 | "Unknown title" | reload the track in djay |
 | No waveform although the file exists | allow access to the music folder or name the folder with `--music` |
 | Picture stutters | start with `--fps 12` |
 | Waveform does not match the beatgrid | shift it with `--offset 15` (milliseconds, may be negative) |
-| Screen freezes | restart the SC LIVE 4 |
+| Screen freezes | restart the device |
+| "... offers no screen" | turn on Computer Mode; if it is on, the model does not offer its screen this way |
+| Device is found but the screen stays dark or is cut off | try a different resolution, for example `--size 1024x600` |
 
 ## Options
 
@@ -111,6 +120,7 @@ bash Start.command --music "/Volumes/Drive/Music" --height 70
 | `--no-align` | do not align the waveform to the beatgrid | off |
 | `--window` | always show the screen in the browser | off |
 | `--port NUMBER` | different OSC port | 10000 |
+| `--size WxH` | screen resolution of the device | 1280x800 |
 
 ## What happens on your Mac
 

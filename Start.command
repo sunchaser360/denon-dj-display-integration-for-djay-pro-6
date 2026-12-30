@@ -1,5 +1,5 @@
 #!/bin/bash
-# Starts the djay display for the SC LIVE 4. Sets everything up on first use.
+# Denon DJ Display Integration for djay Pro 6. Sets everything up on first use.
 # Author: jenztag
 cd "$(dirname "$0")" || exit 1
 BASE="$HOME/Library/Application Support/sclive4-djay"
@@ -29,6 +29,6 @@ fi
 
 echo "Press Ctrl + C to quit."
 echo
-"$PY" sclive4_djay.py "$@"
+"$PY" denon_djay_display.py "$@"
 echo
 read -r -p "Press Return to close."

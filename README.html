@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="jenztag"><title>Denon DJ Display Integration for djay Pro 6</title><style>
+:root{color-scheme:light dark}body{font:17px/1.6 -apple-system,"Helvetica Neue",Arial,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.25rem}
+h1{font-size:2rem;line-height:1.2}h2{margin-top:2.6rem}h3{margin-top:1.8rem}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:.5rem .7rem;border-bottom:1px solid #8886}
+code{font:.9em Menlo,Consolas,monospace;background:#8882;padding:.1em .35em;border-radius:4px}pre{background:#8882;padding:.9rem;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}</style></head><body>
+<h1>Denon DJ Display Integration for djay Pro 6</h1>
+<p><strong>Author:</strong> jenztag</p>
+<p>This program shows your djay decks live on the touchscreen of your Denon DJ device: waveforms, beatgrid, cue points, sections, BPM, key and remaining time.</p>
+<p>It is a private hobby project. It does not come from Denon DJ, inMusic or Algoriddim, and they do not support it. Use it at your own risk. Try it at home before you play out with it.</p>
+<h2>What you need</h2>
+<ul>
+<li>a <strong>Denon DJ device</strong> with a touchscreen and Computer Mode, see Supported devices. Without the device, the screen opens in your browser.</li>
+<li>a <strong>Mac</strong>; developed and used on a model with an Apple chip</li>
+<li><strong>djay Pro 6</strong>, the first version with OSC</li>
+<li>a USB cable from the computer port of the device to the Mac</li>
+<li>an internet connection for the first start</li>
+</ul>
+<h2>Supported devices</h2>
+<p><strong>Tested:</strong> SC LIVE 4.</p>
+<p><strong>Untested:</strong> The program also tries every other Denon DJ device that offers its screen over USB in Computer Mode. It has not been tried on any of them yet. It assumes a resolution of 1280 x 800. If two devices are connected, it uses the first one whose screen is free.</p>
+<p>If it works on your device, or if it does not, please report the model and the lines the program prints at the start.</p>
+<h2>One-time setup</h2>
+<h3>1. Prepare djay</h3>
+<ol>
+<li>Open <strong>djay Pro &gt; Settings &gt; Advanced</strong>.</li>
+<li>Turn on <strong>Enable OSC</strong>.</li>
+<li>Enter the address <code>127.0.0.1</code> and the port <code>10000</code>.</li>
+</ol>
+<h3>2. Switch the device to Computer Mode</h3>
+<ol>
+<li>Connect the device to the Mac by USB.</li>
+<li>Swipe down from the top of the touchscreen and tap <strong>SOURCE</strong>.</li>
+<li>Tap the computer icon and confirm with <strong>YES</strong>.</li>
+</ol>
+<p>These steps are for the SC LIVE 4. They can differ on other models.</p>
+<h3>3. Start the program for the first time</h3>
+<ol>
+<li>Unzip the file and put the folder where you want to keep it.</li>
+<li>Open the <strong>Terminal</strong> app.</li>
+<li>Type <code>bash</code> and a space. Then drag the file <code>Start.command</code> into the Terminal window and press Return.</li>
+</ol>
+<p>On first use the program downloads its components. If macOS offers to install the developer tools, confirm it and start again afterwards.</p>
+<p>You can also double-click <code>Start.command</code>. If macOS blocks the file, allow it under <strong>System Settings &gt; Privacy &amp; Security</strong> with <strong>Open Anyway</strong>.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Quit VirtualDJ, Serato and Engine DJ. Only one program can use the screen.</li>
+<li>Run <code>Start.command</code>.</li>
+<li><strong>Load your tracks in djay only after that.</strong> djay sends the title only when a track loads.</li>
+<li>Tap a scrolling waveform to change the zoom (4, 8, 16 or 32 seconds).</li>
+<li>Quit the program in the Terminal with <strong>Ctrl + C</strong>.</li>
+</ol>
+<h2>Without a device: screen in the browser</h2>
+<p>If no Denon DJ screen in Computer Mode is found, the program opens the screen in your browser. It shows the same picture as the device.</p>
+<ul>
+<li><strong>Clicking</strong> replaces tapping the touchscreen.</li>
+<li>Press <strong>F</strong> to turn full screen on or off.</li>
+<li>With <code>--window</code> the screen opens in the browser even when a device is connected.</li>
+<li>To switch to the device, connect it and restart the program.</li>
+</ul>
+<p>The page can only be reached from your own Mac.</p>
+<h2>What you see</h2>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red markers with a number</td>
+<td>start of a bar and bar number</td>
+</tr>
+<tr>
+<td>Moving bar between the decks</td>
+<td>beat offset while both decks play: center = in sync, left = the lower deck is behind, right = it is ahead; green means under 10 ms</td>
+</tr>
+<tr>
+<td>Four small boxes at the top</td>
+<td>current beat in the bar</td>
+</tr>
+<tr>
+<td>Colored flags</td>
+<td>cue points with number and name</td>
+</tr>
+<tr>
+<td>Band with Intro, Drop and so on</td>
+<td>sections: strong color = reported by djay, pale = estimated</td>
+</tr>
+<tr>
+<td>"&gt; Drop in ~8 bars"</td>
+<td>next section; "~" means estimated</td>
+</tr>
+<tr>
+<td>Colored box such as 8A</td>
+<td>key in Camelot notation</td>
+</tr>
+</tbody>
+</table>
+<h2>Files and streaming</h2>
+<p><strong>Music files on your Mac:</strong> The colored waveform and the estimated sections appear shortly after loading.</p>
+<p><strong>Streaming (Beatport, for example):</strong> There is no file, so waveform and sections build up while the track plays. The program remembers them, and they are there right away the next time you load the track. To prepare a track, let it run once with the fader closed.</p>
+<p><strong>Tip for exact sections:</strong> Click through them once in djay's overview waveform from left to right, pausing about half a second each time.</p>
+<h2>If something does not work</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Screen opens in the browser instead of on the device</td>
+<td>turn on Computer Mode, check the USB cable, restart the program</td>
+</tr>
+<tr>
+<td>"The screen of ... is in use"</td>
+<td>quit VirtualDJ, Serato and Engine DJ</td>
+</tr>
+<tr>
+<td>"UDP port 10000 is in use"</td>
+<td>another OSC program is running; quit it</td>
+</tr>
+<tr>
+<td>"No OSC signal from djay"</td>
+<td>turn on OSC in djay, check address and port</td>
+</tr>
+<tr>
+<td>"Unknown title"</td>
+<td>reload the track in djay</td>
+</tr>
+<tr>
+<td>No waveform although the file exists</td>
+<td>allow access to the music folder or name the folder with <code>--music</code></td>
+</tr>
+<tr>
+<td>Picture stutters</td>
+<td>start with <code>--fps 12</code></td>
+</tr>
+<tr>
+<td>Waveform does not match the beatgrid</td>
+<td>shift it with <code>--offset 15</code> (milliseconds, may be negative)</td>
+</tr>
+<tr>
+<td>Screen freezes</td>
+<td>restart the device</td>
+</tr>
+<tr><td>"... offers no screen"</td><td>turn on Computer Mode; if it is on, the model does not offer its screen this way</td></tr>
+<tr><td>Device is found but the screen stays dark or is cut off</td><td>try a different resolution, for example <code>--size 1024x600</code></td></tr>
+</tbody>
+</table>
+<h2>Options</h2>
+<p>Add options after <code>Start.command</code> in the Terminal, for example:</p>
+<pre><code>bash Start.command --music &quot;/Volumes/Drive/Music&quot; --height 70
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--music FOLDER</code></td>
+<td>additional music folder</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>--height PERCENT</code></td>
+<td>height of the scrolling waveform</td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>--fps NUMBER</code></td>
+<td>frames per second</td>
+<td>20</td>
+</tr>
+<tr>
+<td><code>--offset MS</code></td>
+<td>shift the waveform by hand</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>--no-align</code></td>
+<td>do not align the waveform to the beatgrid</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>--window</code></td>
+<td>always show the screen in the browser</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>--port NUMBER</code></td>
+<td>different OSC port</td>
+<td>10000</td>
+</tr>
+<tr><td><code>--size WxH</code></td><td>screen resolution of the device</td><td>1280x800</td></tr>
+</tbody>
+</table>
+<h2>What happens on your Mac</h2>
+<ul>
+<li>The program reads djay's library to find file paths and cue points. It changes nothing there.</li>
+<li>It sends no data to the internet. Only the setup downloads components.</li>
+<li>It creates two folders.</li>
+</ul>
+<p>To remove it, delete the program folder and these two folders in Finder (<strong>Go &gt; Go to Folder</strong>):</p>
+<ul>
+<li><code>~/Library/Caches/sclive4-djay</code></li>
+<li><code>~/Library/Application Support/sclive4-djay</code></li>
+</ul>
+<h2>Sharing</h2>
+<p>Always share the complete ZIP file, including <code>NOTICES.txt</code>. The program contains a part ported from another project whose license requires this notice.</p></body></html>
