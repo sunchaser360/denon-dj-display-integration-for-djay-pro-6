@@ -130,8 +130,8 @@ bash Start.command --music "/Volumes/Drive/Music" --height 70
 
 To remove it, delete the program folder and these two folders in Finder (**Go > Go to Folder**):
 
-- `~/Library/Caches/sclive4-djay`
-- `~/Library/Application Support/sclive4-djay`
+- `~/Library/Caches/denon-djay-display`
+- `~/Library/Application Support/denon-djay-display`
 
 ## Sharing
 

@@ -478,7 +478,8 @@ def open_screen(window):
 
 RATE = 150          # waveform columns per second
 DECK_COLORS = {1: (64, 156, 255), 2: (255, 96, 80), 3: (80, 220, 130), 4: (255, 196, 70)}
-CACHE = Path.home() / "Library/Caches/sclive4-djay"
+CACHE = Path.home() / "Library/Caches/denon-djay-display"
+OLD_CACHE = CACHE.with_name("sclive4-djay")      # name in earlier versions
 
 
 def osc_messages(data, depth=0):
@@ -1965,6 +1966,15 @@ def run(screen, state, loader, view, fps, seconds=None):
         raise screen.error
 
 
+def adopt_old_cache():
+    """Keeps the waveforms and sections saved by earlier versions."""
+    if OLD_CACHE.is_dir() and not CACHE.exists():
+        try:
+            OLD_CACHE.rename(CACHE)
+        except OSError as e:
+            print(f"Cannot take over the saved waveforms from {OLD_CACHE}: {e}")
+
+
 def main():
     p = argparse.ArgumentParser(description="Denon DJ Display Integration for djay Pro 6: shows your decks on the screen of the device")
     p.add_argument("--port", type=int, default=10000, help="OSC port (default: 10000)")
@@ -1984,6 +1994,7 @@ def main():
 
     state = DjayState()
     state.listen(a.port)
+    adopt_old_cache()
     loader = WaveLoader(state, FileFinder(a.music), not a.no_align, a.offset / 1000)
     loader.start()
     CueWatcher(state, DjayLibrary()).start()

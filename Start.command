@@ -2,7 +2,9 @@
 # Denon DJ Display Integration for djay Pro 6. Sets everything up on first use.
 # Author: jenztag
 cd "$(dirname "$0")" || exit 1
-BASE="$HOME/Library/Application Support/sclive4-djay"
+BASE="$HOME/Library/Application Support/denon-djay-display"
+OLD="$HOME/Library/Application Support/sclive4-djay"   # name in earlier versions
+if [ -d "$OLD" ] && [ ! -e "$BASE" ]; then mv "$OLD" "$BASE"; fi
 PY="$BASE/venv/bin/python"
 
 if ! "$PY" -c "import usb, libusb_package, PIL, numpy" >/dev/null 2>&1; then
