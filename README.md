@@ -8,7 +8,7 @@ It is a private hobby project. It does not come from Denon DJ, inMusic or Algori
 
 ## What you need
 
-- a Denon DJ **SC LIVE 4** (other models do not work). Without the device, the screen opens in your browser.
+- a Denon DJ **SC LIVE 4** (LIVE 2 should also work). Without the device, the screen opens in your browser.
 - a **Mac**; developed and used on a model with an Apple chip
 - **djay Pro 6**, the first version with OSC
 - a USB cable from the USB-B port of the SC LIVE 4 to the Mac
