@@ -1,5 +1,8 @@
 # djay Pro 6 on the SC LIVE 4 screen
 
+<img width="816" height="504" alt="image" src="https://github.com/user-attachments/assets/bac4f4ba-8b9f-4049-99ac-78a6b843d539" />
+
+
 **Author:** jenztag
 
 This program shows your djay decks live on the touchscreen of the Denon DJ SC LIVE 4: waveforms, beatgrid, cue points, sections, BPM, key and remaining time.
