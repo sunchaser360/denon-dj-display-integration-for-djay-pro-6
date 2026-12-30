@@ -1,6 +1,8 @@
 # Denon DJ Display Integration for djay Pro 6
-
 **Author:** jenztag
+
+<img width="1380" height="874" alt="image" src="https://github.com/user-attachments/assets/98178303-b923-4019-a7d4-7dd90384eb63" />
+
 
 This program shows your djay decks live on the touchscreen of your Denon DJ device: waveforms, beatgrid, cue points, sections, BPM, key and remaining time.
 
